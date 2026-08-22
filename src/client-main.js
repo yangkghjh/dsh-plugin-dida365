@@ -75,9 +75,13 @@ function formatPriority(p) {
 function createMentionSource() {
 	const source = {
 		trigger: "@",
-		name: "滴答清单任务",
+		/* Internal registry name: insert.source and the submit-time codec
+		 * lookup (serializeReference) match on this exact name, so it must
+		 * stay stable and equal to TASK_REF. The user-visible group heading
+		 * is rendered per-candidate via `section` instead. */
+		name: "dida365-tasks",
 		order: -2000,
-		showGroupTitle: true,
+		showGroupTitle: false,
 		async candidates(session, req) {
 			let data;
 			try {
@@ -92,6 +96,7 @@ function createMentionSource() {
 			for (const t of tasks) if (t?.id) refTitles.set(String(t.id), String(t.title ?? ""));
 			return tasks.map((t) => ({
 				name: String(t.title ?? "(无标题)"),
+				section: "滴答清单任务",
 				description: [
 					t.projectId === data.project?.id ? "" : `清单 ${data.project?.name ?? ""}`,
 					formatTaskDate(t) ? `到期 ${formatTaskDate(t)}` : "",
