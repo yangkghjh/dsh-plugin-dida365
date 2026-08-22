@@ -101,11 +101,15 @@ function createMentionSource() {
 			}));
 		},
 		onPick(pick) {
+			/* The pipeline replaces the trigger token span ("@…") with the label,
+			 * so the label must NOT carry the '@' prefix (matching the official
+			 * file/session reference source); the @ surfaced in the draft comes
+			 * from the trigger token itself. */
 			return {
 				insert: {
 					source: TASK_REF,
 					ref: String(pick.candidate.value),
-					label: "@" + String(pick.candidate.name),
+					label: String(pick.candidate.name),
 					clipboardText: "@" + String(pick.candidate.name),
 				},
 			};
