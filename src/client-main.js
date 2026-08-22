@@ -9,9 +9,11 @@
  *      projects (from the guarded plugin route) + a bind/unbind action.
  * 2. '@' mention trigger source: typing `@` in a bound workspace lists the
  *    bound list's undone tasks (host route resolves session → workspace →
- *    binding). Picking one inserts a reference; on submit the codec
- *    serializes each occurrence to `<dida365-task id="…" title="…">` so the
- *    agent can operate on the task through the mcp__dida365__* tools.
+ *    binding). Picking one inserts a reference; on submit the codec keeps
+ *    `@标题` as the model-facing text (matching the official file/session
+ *    mention path), so the draft, the sent message, and the model all show
+ *    the same clean mention. The agent resolves task ids through the
+ *    mcp__dida365__* tools / dida365_bound_list.
  */
 import React from "react";
 
@@ -59,7 +61,6 @@ function api(path, options = {}) {
  * ------------------------------------------------------------------ */
 const refTitles = new Map();
 const lexiconListeners = new Set();
-const escapeAttr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function formatTaskDate(t) {
 	if (!t?.dueDate) return "";
@@ -133,11 +134,12 @@ function createMentionSource() {
 		},
 		codec: {
 			clipboardText: (ref) => "@" + (refTitles.get(String(ref)) ?? String(ref)),
+			/* Submit 时序列化为模型可见形式。跟随官方 @文件/@会话 的做法：
+			 * 保留用户看到的 @标题 文本本身，不引入 XML 标签；任务 id 由
+			 * agent 通过 dida365_bound_list / search_task 按标题定位。 */
 			serialize: async (ref) => {
 				const title = refTitles.get(String(ref)) ?? "";
-				const attrs = [`id="${String(ref)}"`];
-				if (title) attrs.push(`title="${escapeAttr(title)}"`);
-				return `<dida365-task ${attrs.join(" ")}>`;
+				return "@" + (title || String(ref));
 			},
 		},
 	};

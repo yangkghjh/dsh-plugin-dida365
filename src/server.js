@@ -322,7 +322,7 @@ function bridgeToolDefinition(manager) {
 		description: [
 			"查看当前会话所在工作区绑定的滴答清单清单及其未完成任务。",
 			"该工作区在「设置 → 插件 → 滴答清单」中绑定了某个清单（project）；调用后返回该项目的信息与未完成任务列表（每个任务含 id / title / projectId）。",
-			"对话中形如 <dida365-task id=\"...\" title=\"...\"> 的内容是被 @ 提及的清单内任务，其 id 可用于 mcp__dida365__* 系列工具（如 mcp__dida365__complete_task、mcp__dida365__update_task、mcp__dida365__get_task_in_project、mcp__dida365__add_comment）。",
+			"对话中被 @ 提及的清单内任务以「@任务标题」形式出现，你可以用本工具（或 mcp__dida365__search_task）按标题在绑定清单中定位其任务 id，再用 id 调用 mcp__dida365__* 系列工具（如 mcp__dida365__complete_task、mcp__dida365__update_task、mcp__dida365__get_task_by_id、mcp__dida365__add_comment）。",
 			"未绑定清单时调用会报错，此时请先提示用户在设置中绑定。",
 		].join("\n"),
 		parameters: { type: "object", properties: {} },
@@ -507,11 +507,10 @@ function registerRoutes(ctx, manager) {
 const SYSTEM_CONTEXT = [
 	"## 滴答清单 (DIDA365) 任务管理",
 	"工作区可在「设置 → 插件 → 滴答清单」中绑定一个滴答清单清单（list/project）。绑定后：",
-	"- 用户在对话中输入 @ 可从绑定清单中选择任务；被提及的任务在提交后序列化为 <dida365-task id=\"任务id\" title=\"任务标题\">，它是模型可见的任务引用。",
-	"- 使用 dida365_bound_list 工具查看当前工作区绑定清单及其未完成任务（含任务的 id 与 projectId）。",
+	"- 用户在对话中输入 @ 可从绑定清单中选择任务；被提及的任务以「@任务标题」形式出现在消息中，即用户消息中的 @ 提及（例如 @日语课程）。",
+	"- 需要任务 id 时：用 dida365_bound_list 查看当前工作区绑定清单及其未完成任务（含任务的 id 与 projectId），或按标题调用 mcp__dida365__search_task / mcp__dida365__filter_tasks 定位；不要臆造任务 id。",
 	"- 通过 mcp__dida365__* 系列工具操作任务：complete_task / update_task / create_task / move_task / add_comment / get_task_in_project / delete_task 等；操作涉及绑定的清单时优先使用其 projectId。",
-	"- 若用户要求操作某个 @ 提及的任务，直接使用其 id；找不到时先用 dida365_bound_list 或 mcp__dida365__get_project_with_undone_tasks 确认。",
-	"- 任务操作失败时向用户如实说明，不要把失败说成成功。",
+	"- 操作前先确认任务存在（标题可能重复，务必用返回中的 id 精确操作）；操作失败时向用户如实说明，不要把失败说成成功。",
 ].join("\n");
 
 export function apply(ctx, config) {
