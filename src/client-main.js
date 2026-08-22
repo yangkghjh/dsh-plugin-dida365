@@ -139,31 +139,52 @@ function createMentionSource() {
 }
 
 /* ------------------------------------------------------------------ *
- * Settings card styles (DSH design tokens).
+ * Settings card styles — same visual language as the official plugin
+ * cards (settings-plugins PluginCard / fields): collapsible card with
+ * disclosure header, field rows with badges, DSH design tokens.
  * ------------------------------------------------------------------ */
 const STYLE_TAG = "dsh-plugin-dida365-styles";
 const CARD_CSS =
-	".ddCard{display:flex;flex-direction:column;gap:14px;color:var(--dsw-alias-label-primary);font-family:Inter,var(--dsw-font-family);font-size:13px}\n" +
-	".ddCard h3{margin:0 0 6px;font-size:13px;font-weight:600}\n" +
-	".ddRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n" +
-	".ddHint{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin:2px 0 0}\n" +
-	".ddInput{box-sizing:border-box;min-width:0;flex:1 1 240px;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-interactive-bg);color:var(--dsw-alias-label-primary);font:inherit}\n" +
-	".ddInput:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:1px}\n" +
-	".ddSelect{box-sizing:border-box;min-width:0;flex:1 1 220px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-interactive-bg);color:var(--dsw-alias-label-primary);font:inherit}\n" +
-	".ddBtn{height:30px;padding:0 14px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-interactive-bg);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;font-weight:500;cursor:pointer;flex:none}\n" +
-	".ddBtn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}\n" +
-	".ddBtn:disabled{cursor:default;opacity:.5}\n" +
-	".ddBtn.primary{background:var(--dsw-alias-state-business-primary);border-color:transparent;color:#fff}\n" +
-	".ddStatus{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-tertiary);font-size:12px}\n" +
-	".ddDot{width:8px;height:8px;border-radius:999px;background:var(--dsw-alias-label-tertiary);flex:none}\n" +
-	".ddDot.ok{background:#2bb673}\n" +
-	".ddDot.bad{background:#e5484d}\n" +
-	".ddList{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}\n" +
-	".ddWs{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-interactive-bg)}\n" +
-	".ddWsName{min-width:0;flex:1 1 140px}\n" +
-	".ddWsTitle{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n" +
-	".ddWsPath{color:var(--dsw-alias-label-tertiary);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n" +
-	".ddErr{color:#e5484d;font-size:12px;margin-top:2px}";
+	/* card shell (mirrors PluginCard.module.css) */
+	".ddCard{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);border-radius:12px;list-style:none;transition:border-color .16s,background .16s;color:var(--dsw-alias-label-primary);font-family:Inter,var(--dsw-font-family)}\n" +
+	".ddCard:hover{border-color:var(--dsw-alias-label-dimmed)}\n" +
+	".ddCardOpen{background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-label-dimmed)}\n" +
+	".ddCardHeader{appearance:none;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:12px;align-items:center;gap:12px;padding:14px 16px;display:flex}\n" +
+	".ddCardHeader:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}\n" +
+	".ddCardHeadText{flex-direction:column;flex:1;gap:4px;min-width:0;display:flex}\n" +
+	".ddCardName{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:1.4}\n" +
+	".ddCardDesc{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:1.5}\n" +
+	".ddChevron{color:var(--dsw-alias-label-tertiary);flex:none;transition:transform .16s}\n" +
+	".ddChevronOpen{transform:rotate(180deg)}\n" +
+	".ddCardBody{border-top:1px solid var(--dsw-alias-border-l2);flex-direction:column;margin:0 16px;padding-bottom:8px;display:flex}\n" +
+	/* field rows (mirrors fields.module.css) */
+	".ddField{flex-direction:column;gap:8px;padding:12px 0;display:flex}\n" +
+	".ddField+.ddField{border-top:1px solid var(--dsw-alias-border-l2)}\n" +
+	".ddFieldHead{display:flex;align-items:center;gap:8px}\n" +
+	".ddFieldLabel{min-width:0;color:var(--dsw-alias-label-primary);flex:1;font-size:13px;font-weight:500;line-height:1.5}\n" +
+	".ddBadge{white-space:nowrap;background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-secondary);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:500;line-height:17px}\n" +
+	".ddBadgeMuted{white-space:nowrap;color:var(--dsw-alias-label-tertiary);border-radius:999px;padding:1px 8px;font-size:11px;line-height:17px}\n" +
+	".ddRow{display:flex;align-items:center;gap:8px}\n" +
+	".ddInput,.ddSelect{box-sizing:border-box;min-width:0;height:34px;padding:0 12px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-3);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.5}\n" +
+	".ddInput{flex:1 1 240px}\n" +
+	".ddInput:focus-visible,.ddSelect:focus-visible{border-color:var(--dsw-alias-brand-primary);outline:none}\n" +
+	".ddInput:disabled,.ddSelect:disabled{color:var(--dsw-alias-label-tertiary);cursor:default}\n" +
+	".ddSelect{flex:1 1 260px;max-width:340px;color-scheme:light;text-overflow:ellipsis}\n" +
+	".ddBtn{appearance:none;font:inherit;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 14px;font-size:13px;line-height:1.5;flex:none}\n" +
+	".ddBtn.primary{background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-layer-3)}\n" +
+	".ddBtn.primary:hover:not(:disabled){opacity:.92}\n" +
+	".ddBtn.ghost{border-color:var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:0 0}\n" +
+	".ddBtn.ghost:hover:not(:disabled){color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-label-dimmed)}\n" +
+	".ddBtn:disabled{opacity:.4;cursor:default}\n" +
+	".ddBtn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}\n" +
+	".ddHint{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:1.5}\n" +
+	".ddErr{color:var(--dsw-alias-label-error);margin:0;font-size:12px;line-height:1.5}\n" +
+	/* workspace rows */
+	".ddWsList{flex-direction:column;gap:8px;margin:2px 0 0;padding:0;list-style:none;display:flex}\n" +
+	".ddWs{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-layer-3)}\n" +
+	".ddWsName{min-width:0;flex:1 1 150px}\n" +
+	".ddWsTitle{font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n" +
+	".ddWsPath{color:var(--dsw-alias-label-tertiary);font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
 if (typeof document !== "undefined" && document.getElementById(STYLE_TAG) === null) {
 	const tag = document.createElement("style");
 	tag.id = STYLE_TAG;
@@ -181,6 +202,7 @@ function createCardController(scope) {
 		writable: scope.getSnapshot().writable,
 		configured: false,
 		connected: false,
+		toolsRegistered: 0,
 		error: null,
 		workspaces: [],
 		projects: [],
@@ -201,6 +223,7 @@ function createCardController(scope) {
 				writable: scope.getSnapshot().writable,
 				configured: Boolean(status.configured),
 				connected: Boolean(status.connected),
+				toolsRegistered: Number(status.toolsRegistered ?? 0),
 				error: status.error ?? null,
 				workspaces: Array.isArray(workspaces.workspaces) ? workspaces.workspaces : [],
 				projects: Array.isArray(projects.projects) ? projects.projects : [],
@@ -280,9 +303,14 @@ function createCardController(scope) {
 
 /* ------------------------------------------------------------------ *
  * Settings card component (receives hooks + actions from the slot).
+ * Collapsible card matching the official plugin configuration cards:
+ * disclosure header (name + description + chevron) opening a body with
+ * field rows; the API token is a write-only password field and every
+ * workspace gets a list-binding dropdown.
  * ------------------------------------------------------------------ */
 function DidaSettingsCard(props) {
 	const state = props.useDida365Card((snapshot) => snapshot);
+	const [open, setOpen] = React.useState(false);
 	const [tokenDraft, setTokenDraft] = React.useState("");
 	const [projects, setProjects] = React.useState(null);
 	React.useEffect(() => {
@@ -290,80 +318,115 @@ function DidaSettingsCard(props) {
 	}, []);
 	const busy = state.busy || state.status === "loading";
 	const disabled = state.scopeStatus !== "ready" || !state.writable || busy;
-	const openProjects = (projects ?? state.projects).filter((p) => !p.closed);
-	const allProjects = (projects ?? state.projects);
+	const allProjects = projects ?? state.projects;
 
-	return React.createElement("div", { className: "ddCard" },
-		React.createElement("section", null,
-			React.createElement("h3", null, "鉴权"),
-			React.createElement("div", { className: "ddRow" },
-				React.createElement("input", {
-					className: "ddInput",
-					type: "password",
-					placeholder: "API 口令（Bearer Token，dp_ 开头）",
-					value: tokenDraft,
-					onChange: (e) => setTokenDraft(e.target.value),
-					disabled: disabled,
-					style: { fontFamily: "monospace" },
-				}),
-				React.createElement("button", {
-					className: "ddBtn primary",
-					disabled: disabled || tokenDraft.trim().length === 0,
-					onClick: () => { void props.actions.saveToken(tokenDraft).then(() => setTokenDraft("")); },
-				}, "保存"),
-				state.configured ? React.createElement("button", {
-					className: "ddBtn",
-					disabled: disabled,
-					onClick: () => { void props.actions.clearToken(); },
-				}, "清除") : null,
-			),
-			React.createElement("div", { className: "ddStatus" },
-				React.createElement("span", { className: "ddDot " + (state.configured ? (state.connected ? "ok" : "bad") : "") }),
-				state.configured
-					? (state.connected ? "已连接滴答清单 MCP" : "未连接：" + (state.error ?? "等待重连"))
-					: "未配置 API 口令（可在滴答清单网页版「设置 → 账户与安全 → API 口令」中创建）",
-			),
-			React.createElement("p", { className: "ddHint" }, "Token 仅保存在本机 DSH 设置中，不会回传给客户端页面。"),
+	const header = React.createElement("button", {
+		type: "button",
+		className: "ddCardHeader",
+		"aria-expanded": open,
+		"aria-label": (open ? "收起设置" : "展开设置") + ": 滴答清单",
+		onClick: () => setOpen(!open),
+	},
+		React.createElement("span", { className: "ddCardHeadText" },
+			React.createElement("span", { className: "ddCardName" }, "滴答清单"),
+			React.createElement("span", { className: "ddCardDesc" }, "API 口令与工作区清单绑定。"),
 		),
-		React.createElement("section", null,
-			React.createElement("h3", null, "工作区绑定清单"),
-			React.createElement("p", { className: "ddHint" }, "每个工作区可绑定一个滴答清单清单。绑定后，在该工作区会话中输入 @ 即可从清单中选择任务，agent 可用 mcp__dida365__* 工具操作任务。"),
-			state.workspaces.length === 0
-				? React.createElement("p", { className: "ddHint" }, "暂无工作区。")
-				: React.createElement("ul", { className: "ddList" },
-					state.workspaces.map((ws) => {
-						const bindingProjectId = ws.binding?.projectId ?? "";
-						const boundName = ws.binding?.projectName ?? "";
-						return React.createElement("li", { key: ws.id, className: "ddWs" },
-							React.createElement("div", { className: "ddWsName" },
-								React.createElement("div", { className: "ddWsTitle" }, ws.title),
-								React.createElement("div", { className: "ddWsPath" }, ws.path),
-							),
-							React.createElement(
-								"select",
-								{
-									className: "ddSelect",
-									value: bindingProjectId,
-									disabled: disabled || !state.configured,
-									onChange: (e) => {
-										const value = e.target.value;
-										if (value === "") void props.actions.unbind(ws.id);
-										else void props.actions.bind(ws.id, value);
-									},
-									title: boundName || (bindingProjectId ? bindingProjectId : "选择要绑定的清单"),
-								},
-								React.createElement("option", { value: "" }, "— 未绑定 —"),
-								allProjects.map((p) =>
-									React.createElement("option", { key: p.id, value: p.id },
-										(p.closed ? "（已归档）" : "") + p.name + (p.id === "inbox" ? "（收件箱）" : "")
-									)
-								)
-							),
-						);
-					}),
+		React.createElement("svg", {
+			className: "ddChevron" + (open ? " ddChevronOpen" : ""),
+			width: "14", height: "14", viewBox: "0 0 14 14", "aria-hidden": "true",
+		},
+			React.createElement("path", { d: "M11.8486 5.5L11.4238 5.92383L8.69727 8.65137C8.44157 8.90706 8.21562 9.13382 8.01172 9.29785C7.79912 9.46883 7.55595 9.61756 7.25 9.66602C7.08435 9.69222 6.91565 9.69222 6.75 9.66602C6.44405 9.61756 6.20088 9.46883 5.98828 9.29785C5.78438 9.13382 5.55843 8.90706 5.30273 8.65137L2.57617 5.92383L2.15137 5.5L3 4.65137L3.42383 5.07617L6.15137 7.80273C6.42595 8.07732 6.59876 8.24849 6.74023 8.3623C6.87291 8.46904 6.92272 8.47813 6.9375 8.48047C6.97895 8.48703 7.02105 8.48703 7.0625 8.48047C7.07728 8.47813 7.12709 8.46904 7.25977 8.3623C7.40124 8.24849 7.57405 8.07732 7.84863 7.80273L10.5762 5.07617L11 4.65137L11.8486 5.5Z", fill: "currentColor" }),
+		),
+	);
+
+	if (!open) return React.createElement("li", { className: "ddCard" }, header);
+
+	const connectionHint = !state.configured
+		? "未配置 API 口令（可在滴答清单网页版「设置 → 账户与安全 → API 口令」创建，以 dp_ 开头）。Token 仅保存在本机 DSH 设置中，不会回传给客户端页面。"
+		: state.connected
+			? `已连接滴答清单 MCP，${state.toolsRegistered} 个工具可用（mcp__dida365__*）。`
+			: "未连接：" + (state.error ?? "等待重连");
+
+	return React.createElement("li", { className: "ddCard ddCardOpen" },
+		header,
+		React.createElement("div", { className: "ddCardBody" },
+			/* 鉴权 */
+			React.createElement("div", { className: "ddField" },
+				React.createElement("div", { className: "ddFieldHead" },
+					React.createElement("label", { className: "ddFieldLabel", htmlFor: "dida365-api-token" }, "API 口令（Bearer Token）"),
+					React.createElement("span", { className: state.configured ? "ddBadge" : "ddBadgeMuted" }, state.configured ? "已配置" : "未配置"),
 				),
+				React.createElement("div", { className: "ddRow" },
+					React.createElement("input", {
+						id: "dida365-api-token",
+						className: "ddInput",
+						type: "password",
+						autoComplete: "off",
+						placeholder: "以 dp_ 开头",
+						value: tokenDraft,
+						onChange: (e) => setTokenDraft(e.target.value),
+						disabled: disabled,
+						style: { fontFamily: "monospace" },
+					}),
+					React.createElement("button", {
+						type: "button",
+						className: "ddBtn primary",
+						disabled: disabled || tokenDraft.trim().length === 0,
+						onClick: () => { void props.actions.saveToken(tokenDraft).then(() => setTokenDraft("")); },
+					}, "保存"),
+					state.configured ? React.createElement("button", {
+						type: "button",
+						className: "ddBtn ghost",
+						disabled: disabled,
+						onClick: () => { void props.actions.clearToken(); },
+					}, "清除") : null,
+				),
+				React.createElement("p", { className: "ddHint" }, connectionHint),
+			),
+			/* 工作区绑定 */
+			React.createElement("div", { className: "ddField" },
+				React.createElement("div", { className: "ddFieldHead" },
+					React.createElement("span", { className: "ddFieldLabel" }, "工作区绑定清单"),
+					React.createElement("span", { className: "ddBadgeMuted" }, `${state.workspaces.filter((ws) => ws.binding).length}/${state.workspaces.length} 已绑定`),
+				),
+				React.createElement("p", { className: "ddHint" }, "每个工作区绑定一个滴答清单清单。绑定后，在该工作区会话中输入 @ 即可从清单中选择任务，agent 可用 mcp__dida365__* 工具操作任务。"),
+				state.workspaces.length === 0
+					? React.createElement("p", { className: "ddHint" }, "暂无工作区。")
+					: React.createElement("ul", { className: "ddWsList" },
+						state.workspaces.map((ws) => {
+							const bindingProjectId = ws.binding?.projectId ?? "";
+							const boundName = ws.binding?.projectName ?? "";
+							return React.createElement("li", { key: ws.id, className: "ddWs" },
+								React.createElement("div", { className: "ddWsName" },
+									React.createElement("div", { className: "ddWsTitle" }, ws.title),
+									React.createElement("div", { className: "ddWsPath" }, ws.path),
+								),
+								React.createElement(
+									"select",
+									{
+										className: "ddSelect",
+										value: bindingProjectId,
+										disabled: disabled || !state.configured,
+										onChange: (e) => {
+											const value = e.target.value;
+											if (value === "") void props.actions.unbind(ws.id);
+											else void props.actions.bind(ws.id, value);
+										},
+										title: boundName || (bindingProjectId ? bindingProjectId : "选择要绑定的清单"),
+									},
+									React.createElement("option", { value: "" }, "— 未绑定 —"),
+									allProjects.map((p) =>
+										React.createElement("option", { key: p.id, value: p.id },
+											(p.closed ? "（已归档）" : "") + p.name + (p.id === "inbox" ? "（收件箱）" : "")
+										)
+									),
+								),
+							);
+						}),
+					),
+			),
+			state.error ? React.createElement("p", { className: "ddErr" }, "错误：" + state.error) : null,
 		),
-		state.error ? React.createElement("div", { className: "ddErr" }, "错误：" + state.error) : null,
 	);
 }
 
